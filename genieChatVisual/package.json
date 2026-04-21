@@ -1,0 +1,36 @@
+{
+  "name": "genie-for-powerbi",
+  "description": "Genie for Power BI — enterprise AI/BI assistant powered by Databricks Genie, embedded inside Power BI reports",
+  "version": "1.0.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "pbiviz": "pbiviz",
+    "start": "pbiviz start",
+    "package": "pbiviz package",
+    "lint": "npx eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "~5.3.0",
+    "powerbi-visuals-utils-formattingmodel": "6.0.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sql-formatter": "^15.7.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "@vitest/coverage-v8": "^4.1.4",
+    "eslint": "^9.11.1",
+    "eslint-plugin-powerbi-visuals": "^1.0.0",
+    "jsdom": "^29.0.2",
+    "powerbi-visuals-tools": "^7.0.2",
+    "typescript": "5.5.4",
+    "vitest": "^4.1.4"
+  }
+}

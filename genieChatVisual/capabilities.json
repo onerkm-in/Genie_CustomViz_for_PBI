@@ -1,0 +1,176 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Dimension (for context)",
+            "name": "category",
+            "kind": "Grouping",
+            "description": "Optional. Bind one or more business dimensions so the assistant can explain answers in the context of selected categories or filtered report slices."
+        },
+        {
+            "displayName": "Measure (for context)",
+            "name": "measure",
+            "kind": "Measure",
+            "description": "Optional. Bind one or more measures so the assistant can summarize totals, compare selected values, and ground answers in visible metrics."
+        },
+        {
+            "displayName": "User Role (dynamic)",
+            "name": "userRole",
+            "kind": "Measure",
+            "displayNameKey": "userRole",
+            "description": "Optional. Bind a DAX measure that returns the viewer's role (e.g. LOOKUPVALUE on USERPRINCIPALNAME). Overrides the format-pane User Mode when bound."
+        }
+    ],
+    "objects": {
+        "genieSettings": {
+            "displayName": "Genie Settings",
+            "properties": {
+                "host": {
+                    "displayName": "Databricks Workspace URL *",
+                    "description": "Required. The full Azure Databricks workspace URL, e.g. https://adb-<workspace>.<region>.azuredatabricks.net. Used for both direct and proxy connections.",
+                    "type": { "text": true }
+                },
+                "apiBaseUrl": {
+                    "displayName": "API Base URL (Optional)",
+                    "description": "Set this when using a proxy or gateway instead of direct browser-to-Databricks calls, e.g. http://localhost:8787. Leave blank for direct mode.",
+                    "type": { "text": true }
+                },
+                "assistantProfile": {
+                    "displayName": "Assistant Profile (Optional)",
+                    "description": "Proxy mode only. Selects a named connection profile from the proxy's config.json. Leave blank to use the default profile. Only needed when the proxy serves multiple workspaces or Genie spaces.",
+                    "type": { "text": true }
+                },
+                "token": {
+                    "displayName": "Access Token (Optional)",
+                    "description": "Direct mode only. A Databricks Personal Access Token for browser-to-Databricks calls. Leave blank when the proxy handles authentication.",
+                    "type": { "text": true }
+                },
+                "spaceId": {
+                    "displayName": "Genie Space ID (Optional)",
+                    "description": "Direct mode only. The Genie room or space identifier for this report. In proxy mode the profile provides this automatically.",
+                    "type": { "text": true }
+                },
+                "warehouseId": {
+                    "displayName": "SQL Warehouse ID (Optional)",
+                    "description": "Direct mode only. When provided, the visual auto-starts a stopped SQL warehouse before asking Genie, avoiding long 'waiting for compute' pauses.",
+                    "type": { "text": true }
+                },
+                "proxyKey": {
+                    "displayName": "Proxy Shared Key (Optional)",
+                    "description": "Proxy mode only. Shared secret sent as the X-Genie-Key header to a proxy that requires authentication. Leave blank for local/dev proxies.",
+                    "type": { "text": true }
+                },
+                "genieFields": {
+                    "displayName": "Genie View Fields (Optional)",
+                    "description": "Comma or line-separated field names from your Genie metric view. Used to validate that Power BI fields match the Genie space schema.",
+                    "type": { "text": true }
+                },
+                "domainGuidance": {
+                    "displayName": "Domain-Specific Genie Instructions",
+                    "description": "Short report-specific instructions sent to Genie on the first turn of each session (business rules, KPIs, formatting). Cap ~8,000 characters (~3 pages). For longer guidance use the Genie Space's General Instructions in Databricks — it persists, is filtered per question, and does not cost tokens per turn.",
+                    "type": { "text": true }
+                },
+                "sendContextToGenie": {
+                    "displayName": "Send Report Context",
+                    "description": "When turned off, only the typed question and Genie instructions are sent to Genie. Power BI dimensions, measures, and filter values stay inside the report.",
+                    "type": { "bool": true }
+                },
+                "darkMode": {
+                    "displayName": "Dark Mode",
+                    "description": "Switch between dark and light presentation for report readability.",
+                    "type": { "bool": true }
+                },
+                "showSql": {
+                    "displayName": "Show Generated SQL",
+                    "description": "Display the SQL query that Genie generated for each answer. Useful for analyst or developer review.",
+                    "type": { "bool": true }
+                },
+                "showTrace": {
+                    "displayName": "Show Trace Controls",
+                    "description": "Surface routing and orchestration trace details when available.",
+                    "type": { "bool": true }
+                },
+                "showGuidedFilters": {
+                    "displayName": "Show Guided Filters",
+                    "description": "Display guided filter selectors below the chat area. Intended for report authors who need to scope queries by region, time, or segment.",
+                    "type": { "bool": true }
+                },
+                "allowReportActions": {
+                    "displayName": "Apply Report Filters",
+                    "description": "Allow guided selectors inside the visual to apply Power BI filters to the surrounding report.",
+                    "type": { "bool": true }
+                },
+                "devMode": {
+                    "displayName": "Developer Mode",
+                    "description": "Shows the diagnostics panel with setup guidance, context preview, and orchestration details for testing and troubleshooting.",
+                    "type": { "bool": true }
+                },
+                "insightsPrompt": {
+                    "displayName": "AI Insights Prompt (Optional)",
+                    "description": "Custom prompt for the AI Insights tab. Leave blank to auto-generate a descriptive analytics summary from bound fields.",
+                    "type": { "text": true }
+                },
+                "ucRowFiltersEnforced": {
+                    "displayName": "UC Row Filters Enforced",
+                    "description": "Declare that Unity Catalog row filter functions are applied to the tables Genie reads (typically keyed on current_user()). Updates the header security badge and adds a governance hint to every Genie prompt. Does not enforce anything on its own.",
+                    "type": { "bool": true }
+                },
+                "ucColumnMasksEnforced": {
+                    "displayName": "UC Column Masks Enforced",
+                    "description": "Declare that Unity Catalog column masks redact or hide restricted columns for non-privileged users. Updates the header security badge and adds a governance hint to every Genie prompt. Does not enforce anything on its own.",
+                    "type": { "bool": true }
+                },
+                "authMode": {
+                    "displayName": "Auth Mode",
+                    "description": "Shared PAT (default) = one service identity for all users. OAuth on-behalf-of = per-user identity; requires a proxy build that supports token exchange. Informational; drives the header security badge text.",
+                    "type": { "enumeration": [
+                        { "value": "sharedPat", "displayName": "Shared PAT (default)" },
+                        { "value": "oauthObo",  "displayName": "OAuth on-behalf-of (requires proxy v2)" }
+                    ] }
+                }
+            }
+        },
+        "general": {
+            "displayName": "General",
+            "properties": {
+                "filter": {
+                    "type": { "filter": true }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "categorical": {
+                "categories": {
+                    "for": { "in": "category" },
+                    "dataReductionAlgorithm": { "top": { "count": 5000 } }
+                },
+                "values": {
+                    "select": [
+                        { "bind": { "to": "measure" } },
+                        { "bind": { "to": "userRole" } }
+                    ]
+                }
+            }
+        }
+    ],
+    "supportsHighlight": true,
+    "privileges": [
+        {
+            "name": "WebAccess",
+            "essential": true,
+            "parameters": [
+                "https://*.cloud.databricks.com",
+                "https://*.databricks.com",
+                "https://*.azuredatabricks.net",
+                "https://localhost",
+                "http://localhost",
+                "http://localhost:8787",
+                "https://localhost:8787",
+                "https://127.0.0.1",
+                "http://127.0.0.1",
+                "http://127.0.0.1:8787"
+            ]
+        }
+    ]
+}

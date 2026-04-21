@@ -1,0 +1,18 @@
+{
+    "port": 8787,
+    "feedbackLog": "feedback.log",
+    "profiles": {
+        "default": {
+            "host": "https://adb-WORKSPACE_ID.REGION.azuredatabricks.net",
+            "token": "dapi_YOUR_PAT_TOKEN_HERE",
+            "spaceId": "YOUR_GENIE_SPACE_ID",
+            "warehouseId": "OPTIONAL_SQL_WAREHOUSE_ID"
+        },
+        "sales": {
+            "host": "https://adb-ANOTHER_WORKSPACE.REGION.azuredatabricks.net",
+            "token": "dapi_ANOTHER_TOKEN",
+            "spaceId": "SALES_SPACE_ID",
+            "warehouseId": ""
+        }
+    }
+}
